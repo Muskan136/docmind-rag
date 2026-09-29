@@ -1,0 +1,20 @@
+[
+ {"q": "How can I tell that my model is memorizing noise?", "expect": "memorizes noise"},
+ {"q": "Which validation approach should I use for temporal data?", "expect": "forward-chaining"},
+ {"q": "How does XGBoost build its trees?", "expect": "residual errors"},
+ {"q": "Why is accuracy a poor metric for fraud detection?", "expect": "imbalanced"},
+ {"q": "What does an underfitting model suffer from?", "expect": "high bias"},
+ {"q": "Which penalty performs automatic feature selection?", "expect": "lasso"},
+ {"q": "Why did attention replace recurrent networks?", "expect": "parallelizes"},
+ {"q": "How does grounding an LLM in documents reduce hallucination?", "expect": "grounds a language model"},
+ {"q": "Why combine keyword and vector search?", "expect": "hybrid search"},
+ {"q": "Validation scores are great but production collapses, what went wrong?", "expect": "data leakage"},
+ {"q": "Do random forests need standardized inputs?", "expect": "tree-based models do not need"},
+ {"q": "What is the difference between data drift and concept drift?", "expect": "concept drift"},
+ {"q": "My classifier shines on held-out folds yet fails live, could future info have crept in?", "expect": "data leakage"},
+ {"q": "When should we retrain deployed systems?", "expect": "concept drift"},
+ {"q": "How do I stop a network from getting too complex?", "expect": "penalty on model weights"},
+ {"q": "Which trick lets a chatbot cite where its facts came from?", "expect": "grounds a language model"},
+ {"q": "Why is one holdout split unreliable?", "expect": "k folds"},
+ {"q": "What shrinks each tree's contribution in boosting?", "expect": "learning rate"}
+]

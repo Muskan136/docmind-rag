@@ -1,0 +1,23 @@
+Overfitting happens when a model memorizes noise in the training set instead of learning general patterns. It shows up as very low training error but much higher validation error. Common remedies include collecting more data, simplifying the model, early stopping, dropout and regularization.
+
+Cross-validation estimates how well a model generalizes by splitting the data into k folds. Each fold takes a turn as the validation set while the remaining folds train the model. The average score across folds is more stable than a single train-test split. For time series, use forward-chaining splits so the future never leaks into the past.
+
+Gradient boosting builds an ensemble of shallow decision trees sequentially. Each new tree is fitted to the residual errors of the previous ones, and a learning rate shrinks each contribution. Libraries such as XGBoost, LightGBM and CatBoost implement fast versions and often win tabular data competitions.
+
+Precision measures how many predicted positives are truly positive, while recall measures how many actual positives were found. The F1 score is their harmonic mean. For imbalanced problems such as fraud detection, accuracy is misleading, so precision, recall and the area under the precision-recall curve are preferred.
+
+The bias-variance tradeoff describes two sources of error. High bias means the model is too simple and underfits. High variance means it is too sensitive to the training sample and overfits. Good models balance the two, often by tuning model complexity.
+
+Regularization adds a penalty on model weights to discourage complexity. L1 regularization (lasso) pushes some weights to exactly zero and performs feature selection. L2 regularization (ridge) shrinks weights smoothly toward zero without eliminating them.
+
+Transformers rely on self-attention, which lets every token weigh its relationship to all other tokens in a sequence. This replaced recurrent networks for most language tasks because attention parallelizes well on GPUs and captures long-range dependencies. Large language models are transformers trained on massive text corpora to predict the next token.
+
+Retrieval-augmented generation, or RAG, grounds a language model in external documents. Documents are split into chunks and indexed. At question time the system retrieves the most relevant chunks and passes them to the model as context, which reduces hallucination and allows citing sources. Retrieval quality is usually the main bottleneck.
+
+Embeddings map text to dense vectors so that semantically similar passages lie close together. Semantic search compares the query vector with chunk vectors using cosine similarity. Keyword methods such as BM25 remain strong for exact terms, so hybrid search combining both often works best.
+
+Data leakage occurs when information from outside the training data, such as test labels or future values, sneaks into model training. It produces unrealistically good validation scores that collapse in production. Prevent it by fitting scalers and encoders only on training folds and by splitting time series chronologically.
+
+Feature scaling puts numeric inputs on a comparable range. Standardization subtracts the mean and divides by the standard deviation. Distance-based and gradient-based models such as k-nearest neighbors, support vector machines and neural networks benefit from scaling, while tree-based models do not need it.
+
+Model monitoring in production tracks data drift, where input distributions change, and concept drift, where the relationship between inputs and targets changes. Teams set alerts on prediction distributions and business metrics, and retrain models on a schedule or when drift exceeds a threshold.
