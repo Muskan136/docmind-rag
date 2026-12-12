@@ -3,7 +3,7 @@
 Retrieval-augmented generation app: upload PDFs/text (or use the bundled ML handbook), ask questions, get cited answers,
 and **measure retrieval quality** instead of just eyeballing it.
 
-**🚀 Live demo:** https://muskan-docmind-rag.streamlit.app
+**🚀 Live demo:**https://docmind-rag-4kmjcdlrjrumrargwpstzd.streamlit.app/
 
 ## Features
 - Paragraph-aware chunking with overlap; PDF/TXT/MD ingestion
