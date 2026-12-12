@@ -62,7 +62,7 @@ with tab2:
     st.write("18 labelled questions. **Hit@3**: a relevant chunk is in the top 3. **MRR**: rewards ranking it higher.")
     base = build(sample_docs())
     res = pd.DataFrame(evaluate(base, load_eval(os.path.join(HERE, "eval_set.json")))).T.round(3)
-    st.dataframe(res, use_container_width=True)
+    st.dataframe(res, width="stretch")
     st.bar_chart(res)
 
 with tab3:

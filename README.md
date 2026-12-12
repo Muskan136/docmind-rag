@@ -3,7 +3,7 @@
 Retrieval-augmented generation app: upload PDFs/text (or use the bundled ML handbook), ask questions, get cited answers,
 and **measure retrieval quality** instead of just eyeballing it.
 
-**Live demo:** _add your Streamlit link here_
+**🚀 Live demo:** https://muskan-docmind-rag.streamlit.app
 
 ## Features
 - Paragraph-aware chunking with overlap; PDF/TXT/MD ingestion
@@ -22,15 +22,6 @@ and **measure retrieval quality** instead of just eyeballing it.
 The corpus is small, so the methods tie; the misses are vocabulary-mismatch questions ("stop a network from getting too complex"
 vs "regularization"). That is the known limit of lexical retrieval and the motivation for the next step:
 add dense embeddings as a third signal in the same RRF step (`Retriever.search`).
-# 🧠 DocMind — RAG Document Assistant
-
-A Retrieval-Augmented Generation (RAG) application that allows users to upload documents and interact with their content using AI.
-
-🚀 **[Live Demo — Open DocMind RAG](https://muskan136-docmind-rag-app-w9b4wp.streamlit.app/)**
-
-💻 **[GitHub Repository](https://github.com/Muskan136)**
-
-
 ## Run
 ```bash
 pip install -r requirements-dev.txt
