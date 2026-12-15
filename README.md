@@ -1,34 +1,32 @@
-# 🧠 DocMind: RAG Document Q&A with Built-in Evaluation
+# DocMind: RAG Q&A with citations and built-in evaluation
 
-Retrieval-augmented generation app: upload PDFs/text (or use the bundled ML handbook), ask questions, get cited answers,
-and **measure retrieval quality** instead of just eyeballing it.
-
-**🚀 Live demo:**https://docmind-rag-4kmjcdlrjrumrargwpstzd.streamlit.app/
+Upload documents, ask questions, get cited answers, and **measure retrieval quality on your own data**. Full-stack app: FastAPI + SQLite backend, single-page frontend, Docker, tests and CI.
 
 ## Features
-- Paragraph-aware chunking with overlap; PDF/TXT/MD ingestion
-- Hybrid retrieval: TF-IDF (1-2 grams) + hand-written BM25, fused with reciprocal rank fusion (RRF)
-- Extractive answers with no API key; optional LLM answers with `[n]` citations (bring your own key, never stored)
-- Evaluation harness: 18 labelled questions, Hit@3 and MRR per retrieval mode
-- pytest tests, GitHub Actions CI, Dockerfile
+- **Accounts**: sign up / sign in or one-click guest demo, per-user isolation, PBKDF2 hashing, signed tokens
+- **Knowledge bases**: multiple per user, PDF / TXT / MD upload (drag and drop), sample ML handbook included
+- **Hybrid retrieval**: TF-IDF n-grams + hand-written BM25 combined with reciprocal rank fusion; choose the mode and top-k per question
+- **Cited answers**: extractive by default, or Claude-generated answers with `[n]` citations when an API key is provided. Source passages are shown with query terms highlighted
+- **Evaluation**: label your own questions with an expected phrase, then compare TF-IDF vs BM25 vs hybrid (Hit@3, MRR, per-question ranks)
+- **Feedback and analytics**: thumbs up/down, latency, answer types, retrieval-mode usage
 
-## Results (bundled 12-chunk corpus, 18 questions)
-| Mode | Hit@3 | MRR |
-|------|-------|-----|
-| TF-IDF | 0.89 | 0.83 |
-| BM25 | 0.89 | 0.83 |
-| Hybrid (RRF) | 0.89 | 0.83 |
-
-The corpus is small, so the methods tie; the misses are vocabulary-mismatch questions ("stop a network from getting too complex"
-vs "regularization"). That is the known limit of lexical retrieval and the motivation for the next step:
-add dense embeddings as a third signal in the same RRF step (`Retriever.search`).
-## Run
+## Run locally
 ```bash
-pip install -r requirements-dev.txt
-pytest -q
-streamlit run app.py
+pip install -r requirements.txt
+uvicorn app.main:app --reload      # http://localhost:8000
 ```
-Docker: `docker build -t docmind . && docker run -p 8501:8501 docmind`
+Optional: paste an Anthropic API key in the app, or set `ANTHROPIC_API_KEY` on the server.
 
-## Structure
-`app.py` UI · `rag.py` chunking/retrieval/eval · `llm.py` optional generation · `eval_set.json` · `sample_docs/` · `tests/` · CI · Dockerfile
+## Test
+```bash
+pip install -r requirements-dev.txt && pytest -q
+```
+
+## Deploy
+Render (Blueprint, `render.yaml` included), or a Docker Space on Hugging Face (port 7860). Free tiers use an ephemeral disk; mount a disk at `/data` to keep data.
+
+## Notes
+The bundled evaluation corpus is small (one handbook), so the three methods often tie. The evaluation tab exists so you can test them on a larger corpus of your own. Next step: dense embeddings as a third retrieval signal.
+
+## Stack
+Python · FastAPI · SQLite · scikit-learn · pypdf · Anthropic API · vanilla JS + Chart.js · Docker · pytest · GitHub Actions

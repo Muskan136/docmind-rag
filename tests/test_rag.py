@@ -1,9 +1,8 @@
-import os, sys
-ROOT = os.path.dirname(os.path.dirname(__file__))
-sys.path.insert(0, ROOT)
-from rag import chunk_text, Retriever, evaluate, load_eval
+import os
+from app.rag import Retriever, chunk_text, evaluate, load_eval
 
-TEXT = open(os.path.join(ROOT, "sample_docs", "ml_handbook.txt"), encoding="utf-8").read()
+ROOT = os.path.dirname(os.path.dirname(__file__))
+TEXT = open(os.path.join(ROOT, "sample", "ml_handbook.txt"), encoding="utf-8").read()
 R = Retriever(chunk_text(TEXT, "ml_handbook.txt"))
 
 
@@ -12,10 +11,8 @@ def test_chunking_nonempty_and_sized():
 
 
 def test_search_returns_relevant_chunk():
-    top = R.search("Why is accuracy misleading for fraud detection?", 3)[0]["text"].lower()
-    assert "imbalanced" in top
+    assert "imbalanced" in R.search("Why is accuracy misleading for fraud detection?", 3)[0]["text"].lower()
 
 
 def test_hybrid_quality_floor():
-    res = evaluate(R, load_eval(os.path.join(ROOT, "eval_set.json")))
-    assert res["hybrid"]["hit@3"] >= 0.75
+    assert evaluate(R, load_eval(os.path.join(ROOT, "sample", "eval_set.json")))["hybrid"]["hit@3"] >= 0.75

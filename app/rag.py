@@ -97,3 +97,21 @@ def evaluate(retriever, eval_set, k=3):
 
 def load_eval(path="eval_set.json"):
     return json.load(open(path, encoding="utf-8"))
+
+
+def evaluate_detailed(retriever, eval_set, k=3):
+    """Per-question rank of the first relevant chunk for each retrieval mode, plus aggregates."""
+    modes, per_q = ("tfidf", "bm25", "hybrid"), []
+    agg = {m: {"hits": 0, "rr": 0.0} for m in modes}
+    for item in eval_set:
+        row = {"q": item["q"], "expect": item["expect"], "ranks": {}}
+        for m in modes:
+            found = [item["expect"].lower() in h["text"].lower() for h in retriever.search(item["q"], k, m)]
+            rank = found.index(True) + 1 if any(found) else None
+            row["ranks"][m] = rank
+            agg[m]["hits"] += rank is not None
+            agg[m]["rr"] += 1 / rank if rank else 0
+        per_q.append(row)
+    n = max(len(eval_set), 1)
+    summary = {m: {f"hit@{k}": agg[m]["hits"] / n, "mrr": agg[m]["rr"] / n} for m in modes}
+    return {"k": k, "n": len(eval_set), "summary": summary, "questions": per_q}
